@@ -10,7 +10,7 @@ Turn a feature ask into an approved spec. Write for your future executor: behavi
 ## Steps
 
 1. Effort check: for a non-trivial feature, suggest raising to xhigh/max (arrow-choice), continue on answer.
-2. Clarify with at most 3 arrow-choice questions (purpose, constraints, success criteria). Skip what the ask already answers. For a genuinely unshaped problem use superpowers:brainstorming first; otherwise stay lean.
+2. Read the code the feature touches. Then clarify with at most 3 arrow-choice questions, only where the answer changes what gets built and neither the ask nor the repo gives it. State every other choice as a default the user can correct. For a genuinely unshaped problem use superpowers:brainstorming first; otherwise stay lean.
 3. Derive `<slug>`: kebab-case, 2–4 words, from the feature title.
 4. Write `docs/specs/<slug>/spec.md` in the target repo:
 
@@ -40,7 +40,7 @@ Empty when approved.
 ```
 
 5. Present the spec, then the gate (arrow-choice): approve / edit / discard.
-   - approve → set `status: approved`, add `approved: <YYYY-MM-DD>`, commit (`docs: add <slug> spec`), offer /op:plan as the next arrow-choice.
+   - approve → set `status: approved`, add `approved: <YYYY-MM-DD>`, commit only that file, by path, so other staged work stays out (`docs: add <slug> spec`), offer /op:plan as the next arrow-choice.
    - edit → apply, re-present.
 6. Hard stop: no plan and no code for this feature until `status: approved` and Open questions is empty.
 

@@ -1,7 +1,8 @@
 ---
-description: Alias — apply baseline coding standards via the coding-standards skill
+description: Write or check code against a baseline of coding standards
+argument-hint: "[files or task]"
 ---
 
-Use the `coding-standards` skill on the request below. Apply the baseline cross-project conventions for naming, immutability, file size, function size, error handling, input validation, and code-quality review. For framework-specific patterns, defer to `frontend-patterns`, `backend-patterns`, or `api-design` as the skill instructs.
+Use the `coding-standards` skill on the request below. The project's own conventions come first, and the skill fills the gaps. When the request names code to check, report findings with `file:line` and change nothing until asked.
 
 $ARGUMENTS

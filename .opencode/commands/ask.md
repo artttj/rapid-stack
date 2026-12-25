@@ -1,15 +1,12 @@
 ---
-description: Read-only Q&A — answer the question, don't change anything
+description: Answer a question about the code and change nothing
+argument-hint: "<question>"
 ---
 
-Operate in strict read-only mode for the request below.
+Answer the question below. Change nothing.
 
-**Allowed:** Read, Grep, Glob, and Bash for read-only commands (`ls`, `cat`, `git status`, `git log`, `git diff`, `find`, `grep`, `head`, `tail`, `wc`).
+Read, search, and run commands that only look: `git log`, `git diff`, `git blame`, `ls`, `cat`, `grep`. Do not edit files, run builds or tests, change git state, or touch outside systems.
 
-**Not allowed:** Write, Edit, NotebookEdit, dispatching agents that modify state, running tests/builds, or any Bash command that changes files, git state, or external systems.
-
-Answer the user's question directly using only what you can observe. If the answer requires changing something, say so plainly and stop. Don't propose edits, don't draft them, don't ask if you should make them.
-
-Keep the answer short. Cite file paths and line numbers (`path:line`) for any code you reference.
+Answer first, in a few sentences, with `path:line` for each claim about the code. Keep what you read apart from what you conclude, and say what you could not find out. If the answer needs a change, name it in one line and stop there.
 
 $ARGUMENTS

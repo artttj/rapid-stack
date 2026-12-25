@@ -28,7 +28,7 @@ status: draft
 ## Tasks
 
 ### Task 1: <name>
-- Files: exact paths to create or modify
+- Files: exact paths to create or modify, no line numbers (earlier tasks move them)
 - Tests: the failing test to write first, named from the spec's Tests section
 - Steps: write test → see it fail → implement → see it pass → commit
 
@@ -36,7 +36,7 @@ status: draft
 ```
 
 5. Self-check against the spec: every Behavior covered, no placeholders, exact paths. Fix inline.
-6. Sign-off gate (arrow-choice): sign off / revise / abandon. On sign-off → `status: signed-off`, commit (`docs: add <slug> plan`), offer /op:build.
+6. Sign-off gate (arrow-choice): sign off / revise / abandon. On sign-off → `status: signed-off`, commit only that file, by path (`docs: add <slug> plan`), offer /op:build.
 7. Re-run: /op:plan on a spec that already has a plan regenerates plan.md fresh (new pin). It never edits the spec.
 
 Proof at end: plan path, pin value, status.

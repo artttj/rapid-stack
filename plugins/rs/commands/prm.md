@@ -1,7 +1,8 @@
 ---
-description: Alias — refine a raw prompt via the prompt-optimizer skill
+description: Turn a rough prompt into one that works the first time
+argument-hint: "<prompt or file>"
 ---
 
-Use the `prompt-optimizer` skill on the prompt text below. Identify the user's intent, surface gaps and ambiguities, and produce a refined version with clear instructions, success criteria, and any missing context the original prompt should have included.
+Use the `rs:prompt-optimizer` skill on the prompt below. Improve it, do not carry it out.
 
 $ARGUMENTS

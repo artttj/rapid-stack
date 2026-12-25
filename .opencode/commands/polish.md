@@ -1,7 +1,8 @@
 ---
-description: Alias — enforce precise, minimal design via the design skill
+description: Pixel-level cleanup for dashboards, admin screens and SaaS UIs
+argument-hint: "[files or screen]"
 ---
 
-Use the `design` skill on the request below. The skill enforces precise, minimal craft for dashboards, admin interfaces, SaaS UIs, and data-heavy products. Apply the skill's principles to whatever the user is building or reviewing.
+Use the `design` skill on the request below. For an existing screen, keep its design direction and fix what breaks it. Look at the rendered result when you can run it, and say so when you could not.
 
 $ARGUMENTS

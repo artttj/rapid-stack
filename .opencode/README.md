@@ -19,7 +19,9 @@ cp -R /tmp/rapid-stack/.opencode/* ~/.config/opencode/
 
 These commands run with bundled skills and agents and need nothing else:
 
-`/ask` `/10x` `/trim` `/cr` `/hum` `/polish` `/std` `/prm` `/sec`
+`/ask` `/brn` `/dbg` `/10x` `/trim` `/cr` `/hum` `/polish` `/vibe` `/std` `/prm` `/sec`
+
+`/dbg` uses the `systematic-debugging` skill from [obra/superpowers](https://github.com/obra/superpowers) when you have it.
 
 ## What needs external skills
 
@@ -27,17 +29,16 @@ Three commands wrap upstream skills that aren't bundled here, same as in Claude 
 
 | Command | Upstream | Source |
 |---|---|---|
-| `/brn` | `brainstorming` | [obra/superpowers](https://github.com/obra/superpowers) — MIT |
-| `/dbg` | `systematic-debugging` | [obra/superpowers](https://github.com/obra/superpowers) — MIT |
-| `/ui` | `design` (a.k.a. ui-ux-pro-max) | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — MIT |
+| `/ui` | `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — MIT |
+| `/mimic` | `hue` | [dominikmartn/hue](https://github.com/dominikmartn/hue) — MIT |
 | `/jobs` | `steve-jobs-perspective` | [alchaincyf/steve-jobs-skill](https://github.com/alchaincyf/steve-jobs-skill) |
 
-Quick install: `cp -R /path/to/superpowers/skills/brainstorming .opencode/skills/`. Same pattern for the others.
+Quick install: `cp -R /path/to/hue .opencode/skills/hue`. Same pattern for the others.
 
-One caveat: Claude Code skills auto-trigger via a session bootstrap. OpenCode loads skills explicitly via the `skill` tool. The content runs in both, but skills that assume auto-trigger behavior (like `superpowers:brainstorming`) may behave differently in OpenCode.
+One caveat: Claude Code skills auto-trigger via a session bootstrap. OpenCode loads skills explicitly via the `skill` tool. The content runs in both, but skills that rely on triggering by themselves may behave differently in OpenCode.
 
 ## Format differences from the Claude Code plugin
 
-- Agents use `mode: subagent` and a `permission` block declaring `edit`, `write`, and `bash`. Values vary per agent. For example, `code-reviewer` denies writes, while `code-simplifier` and `security-reviewer` allow them.
+- Agents use `mode: subagent` and a `permission` block declaring `edit`, `write`, and `bash`. Values vary per agent. `code-reviewer` and `security-reviewer` deny writes, `code-simplifier` allows them.
 - Skills are read directly from `.opencode/skills/<name>/SKILL.md`. OpenCode also reads `.claude/skills/` natively, so the existing Claude Code skill layout would work too.
-- Commands are unchanged. `description` frontmatter and `$ARGUMENTS` placeholder work in both ecosystems.
+- Commands name skills and agents without the `rs:` prefix. `description` frontmatter and `$ARGUMENTS` placeholder work in both ecosystems.

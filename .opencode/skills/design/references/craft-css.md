@@ -13,7 +13,7 @@ All spacing uses a 4px base:
 
 ## Symmetrical Padding
 
-TLBR must match. If top is 16px, all sides are 16px.
+Top and bottom match, left and right match.
 
 ```css
 /* Good */
@@ -26,7 +26,7 @@ padding: 24px 16px 12px 16px;
 
 ## Border Radius
 
-Stick to 4px grid. Pick a system:
+Pick one system:
 
 - Sharp: 4px, 6px, 8px
 - Soft: 8px, 12px
@@ -62,7 +62,7 @@ border: 0.5px solid var(--border);
 - Headlines: 600 weight, -0.02em tracking
 - Body: 400-500 weight
 - Labels: 500 weight, slight positive tracking for uppercase
-- Scale: 11px, 12px, 13px, 14px (base), 16px, 18px, 24px, 32px
+- Scale: 11px (short labels only), 12px, 13px, 14px (base), 16px, 18px, 24px, 32px
 
 ## Monospace for Data
 
@@ -70,14 +70,15 @@ Numbers, IDs, codes, timestamps in monospace. Use `tabular-nums` for columns.
 
 ## Iconography
 
-Use **Phosphor Icons** (`@phosphor-icons/react`). If removing an icon loses no meaning, remove it.
+Use the icon set the project already has, and only one. If removing an icon loses no meaning, remove it.
 
 ## Animation
 
 - 150ms for micro-interactions
-- 200-250ms for larger transitions
+- 300-400ms for larger transitions
 - Easing: `cubic-bezier(0.25, 1, 0.5, 1)`
 - No spring/bouncy effects
+- Off under `prefers-reduced-motion`
 
 ## Color Hierarchy
 
@@ -87,9 +88,7 @@ Color only for meaning: status, action, error, success. Gray builds structure.
 
 ## Isolated Controls
 
-Never use native form elements (`<select>`, `<input type="date">`). Build custom components.
-
-Custom select triggers: `display: inline-flex` with `white-space: nowrap`.
+Prefer native controls and style the closed state. When a custom one is needed, take it from an accessible library. Select triggers: `display: inline-flex` with `white-space: nowrap`.
 
 ## Dark Mode
 

@@ -1,7 +1,10 @@
 ---
-description: Alias — simplify recently changed code via the code-simplifier agent
+description: Simplify recently changed code without changing what it does
+argument-hint: "[files]"
 ---
 
-Dispatch the `code-simplifier` agent on the request below. The agent should focus on recently modified code (current diff or last edit) unless the user specifies a different scope. Preserve all behavior — this is a refinement pass for clarity, consistency, and maintainability, not a refactor.
+Dispatch the `code-simplifier` agent on the request below. Scope is the uncommitted diff, or the last commit when the tree is clean, unless the user names something else.
+
+When it returns, read the diff yourself and confirm the behavior is the same. Report what got simpler, the test result before and after, and any bug it saw but left alone.
 
 $ARGUMENTS

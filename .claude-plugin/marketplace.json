@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Short slash commands that wrap the Claude Code skills you already use.",
-    "version": "1.4.0"
+    "version": "1.5.0"
   },
   "plugins": [
     {
       "name": "rs",
       "source": "./plugins/rs",
-      "description": "Short slash commands aliasing skills and agents you reach for often. /ask is read-only Q&A. /brn is a brainstorm with a recommended execution path. /dbg runs systematic debugging (reproduce, hypothesize, isolate). /10x runs product strategy analysis. /trim, /cr, /sec wrap their agents. /hum runs the-humanizer. /jobs channels Steve Jobs. /ui calls ui-ux-pro-max. /vibe audits UI quality across eight dimensions and catches AI sameness. /mimic learns any brand and generates a design system. /polish enforces minimal dashboard design. /std and /prm wrap their respective skills.",
-      "version": "1.3.0",
+      "description": "Short slash commands for the skills and agents you reach for often. /ask is read-only Q&A. /brn thinks an idea through in chat and recommends how to build it. /dbg finds the cause of a bug before it fixes anything. /10x runs product strategy analysis. /cr and /sec are read-only reviews, /trim simplifies a change. /hum rewrites text that sounds like AI. /jobs channels Steve Jobs. /ui calls ui-ux-pro-max. /vibe audits UI quality across eight dimensions and catches AI sameness. /mimic learns any brand and generates a design system. /polish enforces minimal dashboard design. /std and /prm wrap their respective skills.",
+      "version": "1.5.0",
       "author": {
         "name": "Artem Iagovdik",
         "url": "https://github.com/artttj"
@@ -41,7 +41,7 @@
       "name": "op",
       "source": "./plugins/op",
       "description": "The operator layer. /op:go classifies any ask and routes it (bug, small fix, or feature). Features run a scaled gate: /op:spec writes a self-approved spec, /op:plan pins a build plan to it by content hash, /op:build executes with TDD and capped review. /op:ship commits, deploys, and verifies the live site cache-busted. /op:sync pulls prod state to localhost. /op:show screenshots local at the responsive breakpoints. /op:release bumps, tags, publishes, verifies.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Artem Iagovdik",
         "email": "artyom.yagovdik@gmail.com",

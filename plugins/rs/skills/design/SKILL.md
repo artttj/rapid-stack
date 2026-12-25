@@ -1,6 +1,6 @@
 ---
 name: design
-description: Enforces precise, minimal design for dashboards and admin interfaces. Use when building SaaS UIs, data-heavy interfaces, or any product needing pixel-level discipline.
+description: Use when building, restyling or cleaning up a dashboard, admin screen, SaaS UI or other data-heavy interface that needs precise, minimal design, or when a UI looks generic or sloppy and should look made for its product.
 ---
 
 # Design Principles
@@ -13,15 +13,15 @@ AI-generated UIs have a recognizable "median of the internet" feel. Polished but
 
 **AI default patterns to actively avoid:**
 
-| AI default                                        | Why it happens                                     | Do this instead                                                                                                                   |
-| ------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Indigo/purple gradients                           | Tailwind's `bg-indigo-500` saturated training data | Choose an accent color that fits the product's emotional job                                                                      |
-| Inter or system fonts everywhere                  | Statistically safest choice                        | Pick typography that matches the product personality (see Choose Typography below)                                                |
-| Three-column icon grid                            | Every SaaS landing page template uses this         | Vary card layouts by content type. Metric cards, feature cards, and testimonial cards should look different from each other       |
-| Centered hero + CTA button                        | The default starting point for every landing page  | Consider what the user actually needs first. Maybe it's a dense dashboard, a split layout, or content-forward with no hero at all |
-| Uniform border-radius on everything               | `rounded-lg` applied without thinking              | Pick a radius system and vary it by component role (sharp for data, softer for interactive)                                       |
-| White/light gray background + subtle shadow cards | The safest possible surface treatment              | Commit to a depth strategy that matches the product (see Depth Strategy below)                                                    |
-| Decorative gradients on hero sections             | Looks "modern" without communicating anything      | If using gradients, make them functional (show hierarchy, direct attention) not decorative                                        |
+| AI default | Why it happens | Do this instead |
+|---|---|---|
+| Indigo/purple gradients | Tailwind's `bg-indigo-500` saturated training data | Choose an accent color that fits the product's emotional job |
+| Inter or system fonts everywhere | Statistically safest choice | Pick typography that matches the product personality (see Choose Typography below) |
+| Three-column icon grid | Every SaaS landing page template uses this | Vary card layouts by content type. Metric cards, feature cards, and testimonial cards should look different from each other |
+| Centered hero + CTA button | The default starting point for every landing page | Consider what the user actually needs first. Maybe it's a dense dashboard, a split layout, or content-forward with no hero at all |
+| Uniform border-radius on everything | `rounded-lg` applied without thinking | Pick a radius system and vary it by component role (sharp for data, softer for interactive) |
+| White/light gray background + subtle shadow cards | The safest possible surface treatment | Commit to a depth strategy that matches the product (see Depth Strategy below) |
+| Decorative gradients on hero sections | Looks "modern" without communicating anything | If using gradients, make them functional (show hierarchy, direct attention) not decorative |
 
 **The test:** If you swapped your brand name with a competitor's and the design still works, it's too generic. Something about the color foundation, typography, spacing rhythm, or layout density should feel specific to _this_ product.
 
@@ -40,14 +40,14 @@ AI-generated UIs have a recognizable "median of the internet" feel. Polished but
 
 ### Choose a Personality
 
-| Direction                | Feel                                      | When to Use                                                             |
-| ------------------------ | ----------------------------------------- | ----------------------------------------------------------------------- |
-| Precision & Density      | Tight spacing, monochrome, info-forward   | Power users who live in the tool. Linear, Raycast, terminal aesthetics. |
-| Warmth & Approachability | Generous spacing, soft shadows, friendly  | Products that want to feel human. Notion, Coda, collaborative tools.    |
-| Sophistication & Trust   | Cool tones, layered depth, gravitas       | Products handling money or sensitive data. Stripe, Mercury.             |
-| Boldness & Clarity       | High contrast, dramatic negative space    | Modern, decisive products. Vercel, minimal dashboards.                  |
-| Utility & Function       | Muted palette, functional density         | Work matters more than chrome. GitHub, developer tools.                 |
-| Data & Analysis          | Chart-optimized, technical but accessible | Analytics, metrics, business intelligence.                              |
+| Direction | Feel | When to Use |
+|---|---|---|
+| Precision & Density | Tight spacing, monochrome, info-forward | Power users who live in the tool. Linear, Raycast, terminal aesthetics. |
+| Warmth & Approachability | Generous spacing, soft shadows, friendly | Products that want to feel human. Notion, Coda, collaborative tools. |
+| Sophistication & Trust | Cool tones, layered depth, gravitas | Products handling money or sensitive data. Stripe, Mercury. |
+| Boldness & Clarity | High contrast, dramatic negative space | Modern, decisive products. Vercel, minimal dashboards. |
+| Utility & Function | Muted palette, functional density | Work matters more than chrome. GitHub, developer tools. |
+| Data & Analysis | Chart-optimized, technical but accessible | Analytics, metrics, business intelligence. |
 
 Pick one. Or blend two. But commit to a direction that fits the product.
 
@@ -74,8 +74,8 @@ Pick one. Or blend two. But commit to a direction that fits the product.
 ### Choose Typography
 
 - **System fonts**: fast, native, invisible (utility-focused products)
-- **Geometric sans** (Geist, Inter): modern, clean, technical
-- **Humanist sans** (SF Pro, Satoshi): warmer, more approachable
+- **Neutral sans** (Geist, Inter): modern, clean, technical. Fine for dense tools, but a choice, not a default
+- **Warmer sans** (Source Sans, Figtree): softer, more approachable
 - **Monospace influence**: technical, developer-focused, data-heavy
 
 ## Core Craft (Non-Negotiable)
@@ -86,11 +86,11 @@ All spacing uses 4px base: `4px` (micro), `8px` (tight), `12px` (standard), `16p
 
 ### Symmetrical Padding
 
-TLBR must match. If top is 16px, all sides are 16px. Exception: when content naturally creates visual balance.
+Start with equal padding on all four sides, or one value for vertical and one for horizontal, such as `12px 16px`. Top and bottom match, and so do left and right. Break this only for a reason you can name, such as optical balance next to an icon.
 
 ### Border Radius
 
-Stick to 4px grid. Pick a system and commit:
+Pick one system and commit. Radii may leave the 4px grid:
 
 - Sharp: 4px, 6px, 8px
 - Soft: 8px, 12px
@@ -112,7 +112,7 @@ Stick to 4px grid. Pick a system and commit:
 - Headlines: 600 weight, -0.02em tracking
 - Body: 400-500 weight
 - Labels: 500 weight, positive tracking for uppercase
-- Scale: 11px, 12px, 13px, 14px (base), 16px, 18px, 24px, 32px
+- Scale: 12px, 13px, 14px (base for dense tools), 16px (base for reading), 18px, 24px, 32px. Keep 11px for short labels, never for text someone has to read.
 
 Use **monospace** for numbers, IDs, codes, timestamps. Use `tabular-nums` for columns.
 
@@ -130,7 +130,7 @@ Gray builds structure. Color only appears when it communicates: status, action, 
 
 ## Isolated Controls
 
-**Never use native form elements for styled UI.** Native `<select>`, `<input type="date">` render OS-native elements that cannot be styled. Build custom components.
+**Prefer native controls.** `<select>`, `<input type="date">` and `<dialog>` bring keyboard support, screen reader support and the mobile picker for free. Style the closed control and accept the native popup. Build a custom one only when the native control cannot do the job (search, multi-select, rich options), and then take it from an accessible library the project already uses. A hand-made select that ignores the arrow keys is a defect, however good it looks.
 
 Custom select triggers: `display: inline-flex` with `white-space: nowrap` to keep text and icons on same row.
 
@@ -159,7 +159,7 @@ When building sidebars, consider using same background as main content. Linear, 
 - **Staggered reveals:** When loading multiple items, stagger by 50-75ms for polished feel
 - **Scroll-triggered:** Subtle fade-in on scroll for long pages (opacity + small translateY)
 
-Avoid: Spring physics, bouncy overshoots, parallax effects. Keep motion functional.
+Avoid: Spring physics, bouncy overshoots, parallax effects. Keep motion functional. Turn it off under `prefers-reduced-motion`.
 
 ## Texture & Atmosphere
 
@@ -179,6 +179,8 @@ Never:
 - Dramatic drop shadows (`0 25px 50px...`)
 - Large radius (16px+) on small elements
 - Asymmetric padding without reason
+- Focus outlines removed without a visible replacement
+- Text below 4.5:1 contrast, muted and faint levels included
 - Pure white cards on colored backgrounds
 - Thick borders (2px+) for decoration
 - Spring/bouncy animations
@@ -193,11 +195,13 @@ Different products want different things. A dev tool wants precision and density
 
 ## Implementation
 
-Detect which styling approach the project uses, then apply the appropriate patterns:
+An existing product already has a direction. Read its tokens and two finished screens, and follow them over anything on this page.
+
+Detect which styling approach the project uses, then apply the appropriate patterns. Before you write styles, read `references/craft-css.md` for plain CSS, CSS Modules or CSS-in-JS, or `references/craft-tailwind.md` for Tailwind:
 
 - **CSS Modules / Vanilla CSS / styled-components**: Use semantic class names, CSS custom properties for theming, BEM-style naming for components
-- **Tailwind CSS**: Use utility classes with component composition patterns, @apply for reusable component styles
+- **Tailwind CSS**: Use utility classes and extract components for reuse, not `@apply`
 - **CSS-in-JS (Emotion, styled-components)**: Use component-based styling with theme support
 - **No framework (vanilla)**: Use CSS custom properties for design tokens, semantic HTML, progressive enhancement
 
-Match your implementation approach to the project's existing patterns and conventions.
+Then look at the rendered result at a phone and a desktop width, in light and dark if both exist. If you could not render it, say so.

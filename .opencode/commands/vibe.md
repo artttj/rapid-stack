@@ -1,7 +1,8 @@
 ---
-description: Alias — audit UI quality across 8 dimensions and catch AI sameness
+description: Score a UI on eight dimensions plus AI sameness
+argument-hint: "[files, URL or screenshot]"
 ---
 
-Use the `vibe-check` skill on the request below. The skill scores design system compliance, visual hierarchy, spacing, contrast, typography, responsive, interactions, accessibility, and AI sameness. Returns a scorecard with priority-ordered fixes.
+Use the `vibe-check` skill on the request below. Return the scorecard and the fixes in order of impact. Change nothing until asked.
 
 $ARGUMENTS

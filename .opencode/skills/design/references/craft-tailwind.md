@@ -23,7 +23,7 @@ Tailwind's spacing scale already uses 4px increments. Map the design grid direct
 | Generous (between sections)   | `gap-6`, `p-6` | 24px  |
 | Major separation              | `gap-8`, `p-8` | 32px  |
 
-Stay on the grid. Avoid `p-5` (20px) and `p-7` (28px) unless you have a specific reason. They break the 4px rhythm.
+Stay on the grid. Avoid `p-5` (20px) and `p-7` (28px) unless you have a specific reason. They are on the 4px grid but between two steps of this scale.
 
 ## Symmetrical Padding
 
@@ -149,8 +149,8 @@ Use Tailwind's `transition` and `duration` utilities:
 ```html
 <!-- Micro-interactions: 150ms -->
 <button class="transition-colors duration-150">
-  <!-- Larger transitions: 200-300ms -->
-  <div class="transition-all duration-200 ease-out"></div>
+  <!-- Larger transitions: 300-400ms -->
+  <div class="transition-transform duration-300 ease-out"></div>
 </button>
 ```
 

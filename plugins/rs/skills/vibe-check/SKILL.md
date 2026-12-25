@@ -1,17 +1,14 @@
 ---
 name: vibe-check
 description: >-
-  Audit UI quality across 8 dimensions and catch AI sameness. Scores design
-  system compliance, visual hierarchy, spacing, contrast, typography,
-  responsive, interactions, and accessibility. Returns a scorecard with
-  priority-ordered fixes. TRIGGER on "vibe check", "UI audit", "design review",
-  "does this look right", "check my UI", "how does this look" — even without
-  naming the skill.
+  Use when someone wants a UI judged: "vibe check", "UI audit", "design
+  review", "does this look right", "check my UI", "how does this look", a page
+  that feels off, or a generated UI that looks like every other one.
 ---
 
 # Vibe Check
 
-Audit a UI against 8 quality dimensions. Return a scorecard with priority-ordered fixes.
+Audit a UI against 8 quality dimensions plus an AI sameness check. Return a scorecard with priority-ordered fixes.
 
 ## When to Run
 
@@ -19,6 +16,12 @@ Audit a UI against 8 quality dimensions. Return a scorecard with priority-ordere
 - Before shipping a feature
 - When a UI "feels off" but you can't pinpoint why
 - After AI generates UI (catch AI sameness)
+
+## Look First
+
+Judge what a user sees, not what the code suggests. Render the page and look at it at 375, 768 and 1440 px, in light and dark if both exist, and tab through it once. Compute contrast from the actual colors instead of estimating it.
+
+Without a way to render it, audit the code and write "code only" above the scorecard. Mark a dimension you could not judge as `n/a` and leave it out of the average. A guessed score is worse than none.
 
 ## The 8 Dimensions
 
@@ -57,7 +60,7 @@ Consistent cadence, not random gaps:
 WCAG AA minimum (4.5:1 text, 3:1 large/UI):
 
 - Text on background meets 4.5:1
-- Interactive elements meet 3:1 against surroundings
+- Control borders and icons that carry meaning reach 3:1 against their surroundings
 - Color is semantic (red = error, green = success), not decorative
 - No two accent colors fighting for attention
 
@@ -65,7 +68,7 @@ WCAG AA minimum (4.5:1 text, 3:1 large/UI):
 
 Readability and hierarchy through type:
 
-- Body: 14-16px, line-height 1.5+
+- Body: 16px for reading, 14px for dense tools, line-height around 1.5
 - Headings: clear weight step (400 body → 600 heads)
 - Monospace for numbers, IDs, codes
 - One display font max. No mixing display fonts.
@@ -74,7 +77,7 @@ Readability and hierarchy through type:
 
 Works at every breakpoint:
 
-- Mobile (320-375): single column, touch targets 44px+
+- Mobile (320-430): usually one column, touch targets 44px or close to it (WCAG 2.2 AA asks for at least 24px)
 - Tablet (768-1024): adaptive grid
 - Desktop (1024+): full layout
 - No horizontal overflow at any width
@@ -130,10 +133,10 @@ Color & Contrast       4/10   ❌
 Typography             7/10   ✅
 Responsive             3/10   ❌
 Interactions & States  5/10   ⚠️
-Accessibility           6/10   ⚠️
+Accessibility          6/10   ⚠️
 AI Sameness            4/10   ❌
 ────────────────────── ────── ───────
-OVERALL                5.3/10
+OVERALL                5.3/10  (average of the nine rows)
 ```
 
 ✅ 7+  |  ⚠️ 4-6  |  ❌ <4
@@ -147,8 +150,8 @@ Max 5, ordered by impact. Each fix:
 3. **The exact change** — concrete fix
 
 ```
-1. [CRITICAL] Contrast: body text #666 on #F0F0F0 = 3.2:1
-   Line 42. Fix: text-gray-600 → text-gray-700 (4.6:1)
+1. [CRITICAL] Contrast: body text #999 on #F0F0F0 = 2.5:1, needs 4.5:1
+   Line 42. Fix: #999 → #595959 (6.1:1)
 
 2. [HIGH] Responsive: 3-col grid on mobile
    Line 15. Fix: grid-cols-1 md:grid-cols-3
@@ -167,11 +170,4 @@ Max 5, ordered by impact. Each fix:
 
 2-3 things working well. Balance the critique.
 
-## Usage
-
-```
-/vibe                  # Audit current file or component
-/vibe src/pages/home   # Audit a specific path
-```
-
-After fixing, re-run to see the score move.
+After fixes, audit again with the same widths and list which findings are gone. The findings are the result. The score only summarizes them.

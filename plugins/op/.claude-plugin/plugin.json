@@ -1,6 +1,6 @@
 {
   "name": "op",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Personal operator layer. /op:go routes any ask; /op:spec /op:plan /op:build run the scaled gate for features; /op:ship /op:sync /op:show /op:release run the daily ops. Every command ends with proof.",
   "author": {
     "name": "Artem Iagovdik",

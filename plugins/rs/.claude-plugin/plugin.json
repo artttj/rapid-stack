@@ -1,7 +1,7 @@
 {
   "name": "rs",
-  "version": "1.3.0",
-  "description": "Short slash-command aliases for the Claude Code skills you already use. /ask /brn /dbg /10x /trim /cr /hum /ui /vibe /mimic /polish /std /prm /sec /jobs.",
+  "version": "1.5.0",
+  "description": "Short slash commands for review, debugging, brainstorming, writing and design. /ask /brn /dbg /10x /trim /cr /hum /ui /vibe /mimic /polish /std /prm /sec /jobs.",
   "author": {
     "name": "Artem Iagovdik",
     "url": "https://github.com/artttj"
